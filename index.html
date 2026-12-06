@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Squad: Operasi Brankas Strategi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Agency HUD -->
+    <header class="hud" id="hud">
+      <div class="hud-left">
+        <div class="brand-badge">AGENSI BELAJAR</div>
+        <div class="hud-title-group">
+          <h1>Study Squad: Operasi Brankas Strategi</h1>
+          <div class="hud-meta">
+            <span id="hudSquadName">Skuad: Belum Bergabung</span>
+            <span class="dot">•</span>
+            <span id="hudMissionLabel">Persiapan Misi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-keys" aria-label="Status Empat Kunci">
+        <div class="key-pill locked" id="keyVisual" title="Kunci Visual (Menara Peta)">
+          <img src="assets/kunci_visual.png" alt="Kunci Visual" />
+          <span>Visual</span>
+        </div>
+        <div class="key-pill locked" id="keyAuditori" title="Kunci Auditori (Radio Rahasia)">
+          <img src="assets/kunci_auditori.png" alt="Kunci Auditori" />
+          <span>Auditori</span>
+        </div>
+        <div class="key-pill locked" id="keyKinestetik" title="Kunci Kinestetik (Bengkel Praktik)">
+          <img src="assets/kunci_kinestetik.png" alt="Kunci Kinestetik" />
+          <span>Kinestetik</span>
+        </div>
+        <div class="key-pill locked" id="keyKombinasi" title="Kunci Kombinasi (Ruang Strategi)">
+          <img src="assets/kunci_kombinasi.png" alt="Kunci Kombinasi" />
+          <span>Kombinasi</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-box">
+          <small>SKOR SKUAD</small>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="stat-box timer-box" id="hudTimerBox">
+          <small>WAKTU</small>
+          <strong id="hudTimer">--</strong>
+        </div>
+        <button class="icon-btn" id="btnSoundToggle" title="Suara Efek (Aktif/Mati)" aria-label="Suara Efek">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6.5 8.8H3.5v6.4h3L11 19V5z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M15.2 8.6a4.8 4.8 0 010 6.8M18 6a8.4 8.4 0 010 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnFacilitator" title="Panel Fasilitator" aria-label="Panel Fasilitator">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M12 2.8v2.1M12 19.1v2.1M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M2.8 12h2.1M19.1 12h2.1M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="mission-progress-wrap">
+      <div class="mission-progress-bar" id="missionProgressBar"></div>
+    </div>
+
+    <!-- Power-Up Bar (visible during active missions when enabled) -->
+    <div class="powerup-bar hidden" id="powerupBar">
+      <span class="powerup-label">Power-Up Skuad (hanya memengaruhi skor, bukan akurasi):</span>
+      <button class="pu-btn" id="puDouble" data-pu="double">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5L5.5 13h5.7l-1 8.5L18.5 11h-5.8l.5-8.5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        2x Poin (<span id="puDoubleLeft">1</span>)
+      </button>
+      <button class="pu-btn" id="puEliminate" data-pu="eliminate">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+        Hapus 1 Opsi (<span id="puEliminateLeft">1</span>)
+      </button>
+      <button class="pu-btn" id="puTime" data-pu="time">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13.2" r="7.8" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.9"/><path d="M12 9.2v4.3l2.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        +20 Detik (<span id="puTimeLeft">1</span>)
+      </button>
+    </div>
+
+    <!-- Main Stage -->
+    <main class="stage" id="stage" aria-live="polite"></main>
+
+    <!-- Feedback Toast / Modal Overlay -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <div class="modal-card" id="modalCard"></div>
+    </div>
+
+    <!-- Facilitator Control Drawer -->
+    <div class="modal-backdrop hidden" id="facilitatorBackdrop">
+      <div class="modal-card facilitator-card">
+        <div class="modal-header">
+          <h2>Panel Fasilitator</h2>
+          <button class="close-btn" id="btnCloseFacilitator" aria-label="Tutup">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="muted">Gunakan kontrol ini untuk demonstrasi kelas, menguji misi tertentu, atau menyesuaikan aturan sesi.</p>
+        <div class="fac-section">
+          <label for="facCodeWord">Kata Kode Aksi Fisik (Misi 3 - Soal 12):</label>
+          <input type="text" id="facCodeWord" value="CHUNK30" />
+        </div>
+        <div class="fac-section">
+          <label>Lompat Cepat ke Tahap:</label>
+          <div class="fac-jump-grid">
+            <button class="btn-secondary" data-jump="start">0. Layar Awal</button>
+            <button class="btn-secondary" data-jump="briefing">0. Briefing & Poll</button>
+            <button class="btn-secondary" data-jump="misi1">1. Menara Peta</button>
+            <button class="btn-secondary" data-jump="misi2">2. Radio Rahasia</button>
+            <button class="btn-secondary" data-jump="misi3">3. Bengkel Praktik</button>
+            <button class="btn-secondary" data-jump="misi4">4. Ruang Strategi</button>
+            <button class="btn-secondary" data-jump="debrief">5. Brankas & Debrief</button>
+          </div>
+        </div>
+        <div class="fac-section">
+          <button class="btn-danger" id="btnResetGame">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 0112.9-5.2L19.5 8M19.5 3.5V8H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 13a7.5 7.5 0 01-12.9 5.2L4.5 16M4.5 20.5V16H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reset Permainan dari Awal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
