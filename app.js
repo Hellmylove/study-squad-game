@@ -419,7 +419,7 @@
             <div class="form-row">
               <label for="inputSquadName">Callsign / Nama Skuad:</label>
               <div class="input-icon-wrap">
-                <span class="input-prefix"><span class="icon-badge">${getIcon("shield")}</span></span>
+                <span class="input-prefix"><span class="icon-badge asset-badge"><img src="assets/icons/icon_squad_shield.png" alt="" /></span></span>
                 <input type="text" id="inputSquadName" value="${escapeHtml(state.squadName)}" placeholder="Contoh: Skuad Garuda" />
               </div>
               <div class="preset-chips">
@@ -435,7 +435,7 @@
                 <button type="button" class="mode-card ${state.mode === "full" ? "active" : ""}" data-mode="full">
                   <div class="mode-card-top">
                     <span class="mode-title-group">
-                      <span class="icon-badge">${getIcon("target")}</span>
+                      <span class="icon-badge asset-badge"><img src="assets/icons/icon_mode_full.png" alt="" /></span>
                       <strong>Mode Penuh</strong>
                     </span>
                     <span class="mode-pill">LENGKAP</span>
@@ -445,7 +445,7 @@
                 <button type="button" class="mode-card ${state.mode === "demo" ? "active" : ""}" data-mode="demo">
                   <div class="mode-card-top">
                     <span class="mode-title-group">
-                      <span class="icon-badge purple">${getIcon("bolt")}</span>
+                      <span class="icon-badge asset-badge purple"><img src="assets/icons/icon_mode_demo.png" alt="" /></span>
                       <strong>Demo Presentasi</strong>
                     </span>
                     <span class="mode-pill">CEPAT</span>
@@ -457,7 +457,7 @@
             <div class="toggle-grid">
               <div class="toggle-card ${state.useTimer ? "on" : ""}" id="toggleTimerCard" role="switch" aria-checked="${state.useTimer}" tabindex="0">
                 <div class="toggle-left">
-                  <span class="icon-badge emerald">${getIcon("timer")}</span>
+                  <span class="icon-badge asset-badge emerald"><img src="assets/icons/icon_timer.png" alt="" /></span>
                   <div class="toggle-text">
                     <strong>Timer per Soal</strong>
                     <small>Batas waktu tantangan</small>
@@ -467,7 +467,7 @@
               </div>
               <div class="toggle-card ${state.usePowerUps ? "on" : ""}" id="togglePowerCard" role="switch" aria-checked="${state.usePowerUps}" tabindex="0">
                 <div class="toggle-left">
-                  <span class="icon-badge amber">${getIcon("bolt")}</span>
+                  <span class="icon-badge asset-badge amber"><img src="assets/icons/icon_powerup.png" alt="" /></span>
                   <div class="toggle-text">
                     <strong>3 Power-Up</strong>
                     <small>2x Poin, Hapus Opsi, +20d</small>
@@ -478,7 +478,7 @@
             </div>
           </div>
           <div class="actions-row">
-            <button class="btn-primary btn-launch" id="btnStartMission">${getIcon("rocket")} Luncurkan Operasi Brankas ${getIcon("arrowRight")}</button>
+            <button class="btn-primary btn-launch" id="btnStartMission"><img class="btn-asset-icon" src="assets/icons/icon_rocket.png" alt="" /> Luncurkan Operasi Brankas ${getIcon("arrowRight")}</button>
           </div>
         </div>
         <div>
